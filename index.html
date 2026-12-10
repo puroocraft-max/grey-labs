@@ -246,6 +246,8 @@ section{padding-block:92px}
 .proj .tags span{font:500 11px var(--f-mono);color:#B9BEC7;background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:3px 7px}
 .proj a.more{font:700 14px var(--f-sans);color:var(--lime);text-decoration:none}
 .proj a.more:hover{text-decoration:underline}
+.proj.feat{border-color:rgba(215,255,94,.45);box-shadow:0 0 0 1px rgba(215,255,94,.15),0 30px 70px -40px rgba(215,255,94,.35)}
+.proj.feat .proj-kind{color:var(--lime)}
 .projects-note{margin-top:18px;color:var(--muted);font-size:14.5px}
 .projects-note a{color:var(--lime)}
 
@@ -430,16 +432,16 @@ section{padding-block:92px}
 @keyframes prog{0%{transform:scaleX(0)}60%,100%{transform:scaleX(1)}}
 
 /* Histórico técnico: busca digitada e resultados */
-.cv-search .sw{width:200px;display:flex;flex-direction:column;gap:6px}
+.cv-search .sw{width:200px;display:flex;flex-direction:column;gap:6px;margin-top:18px}
 .cv-search .sb{display:flex;align-items:center;gap:6px;height:24px;padding:0 8px;border-radius:7px;background:#0B0C0E;border:1px solid #3A3F48;font:500 10px var(--f-mono)}
 .cv-search .sb::before{content:"⌕";color:var(--muted);font-size:13px}
-.cv-search .sb span{display:inline-block;overflow:hidden;white-space:nowrap;width:9ch;animation:srType 6s steps(9) infinite;border-right:1.5px solid var(--lime)}
+.cv-search .sb span{display:inline-block;overflow:hidden;white-space:nowrap;width:4ch;animation:srType 6s steps(4) infinite;border-right:1.5px solid var(--lime)}
 .cv-search .rs{display:flex;justify-content:space-between;gap:8px;padding:4px 7px;border-radius:6px;background:#1C1F25;font:600 9px var(--f-sans);animation:srRow 6s infinite}
 .cv-search .rs em{font-style:normal;color:var(--muted);font-weight:500}
 .cv-search .rs mark{background:rgba(215,255,94,.2);color:var(--lime);border-radius:3px;padding:0 2px}
 .cv-search .rs:nth-of-type(3){animation-delay:.2s}.cv-search .rs:nth-of-type(4){animation-delay:.4s}
 .cv-search .cnt{font:700 9px var(--f-mono);color:var(--ok);animation:srRow 6s infinite;animation-delay:.6s}
-@keyframes srType{0%,8%{width:0}38%,92%{width:9ch}100%{width:0}}
+@keyframes srType{0%,8%{width:0}30%,92%{width:4ch}100%{width:0}}
 @keyframes srRow{0%,40%{opacity:0;transform:translateY(6px)}48%,92%{opacity:1;transform:none}100%{opacity:0}}
 
 /* Rotina da casa: tarefas marcadas e lembrete */
@@ -681,8 +683,8 @@ html.lenis,.lenis.lenis-smooth{scroll-behavior:auto!important}
   </div>
   <div class="strip" aria-label="Para quem">
     <div class="marq" aria-hidden="true">
-      <span>Negócios locais</span><span>Profissionais e equipes</span><span>Produtos digitais</span><span>Projetos pessoais</span><span>Lojas e delivery</span><span>Imobiliárias</span><span>Estudantes</span>
-      <span>Negócios locais</span><span>Profissionais e equipes</span><span>Produtos digitais</span><span>Projetos pessoais</span><span>Lojas e delivery</span><span>Imobiliárias</span><span>Estudantes</span>
+      <span>Força Aérea Brasileira</span><span>Negócios locais</span><span>Profissionais e equipes</span><span>Produtos digitais</span><span>Projetos pessoais</span><span>Lojas e delivery</span><span>Imobiliárias</span><span>Estudantes</span>
+      <span>Força Aérea Brasileira</span><span>Negócios locais</span><span>Profissionais e equipes</span><span>Produtos digitais</span><span>Projetos pessoais</span><span>Lojas e delivery</span><span>Imobiliárias</span><span>Estudantes</span>
     </div>
   </div>
 </div>
@@ -754,7 +756,7 @@ html.lenis,.lenis.lenis-smooth{scroll-behavior:auto!important}
       <div class="sec-head">
         <span class="eyebrow">// projetos</span>
         <h2>O que já saiu do laboratório.</h2>
-        <p>Um resumo de cada um. Em trabalhos para clientes, o nome fica de fora.</p>
+        <p>Um resumo de cada um, da Força Aérea Brasileira ao delivery do bairro.</p>
       </div>
       <div class="filters" role="group" aria-label="Filtrar projetos">
         <button type="button" aria-pressed="true" data-f="all">Todos</button>
@@ -764,6 +766,13 @@ html.lenis,.lenis.lenis-smooth{scroll-behavior:auto!important}
         <button type="button" aria-pressed="false" data-f="sis">Sistemas</button>
       </div>
       <div class="projects" id="projects">
+        <article class="proj feat" data-c="sis">
+          <div class="cv cv-search" aria-hidden="true"><span class="cap">✈ manutenção aeronáutica</span><div class="sw"><div class="sb"><span>pane</span></div><div class="rs"><span><mark>Pane</mark> hidráulica</span><em>12/03</em></div><div class="rs"><span><mark>Pane</mark> elétrica</span><em>08/02</em></div><div class="rs"><span><mark>Pane</mark> no trem de pouso</span><em>21/01</em></div><div class="cnt">23 registros em 0,2 s</div></div></div>
+          <div class="proj-top"><span class="proj-kind">Projeto para a FAB</span><span class="st g">em produção</span></div>
+          <h3>Gerenciador de panes · FAB</h3>
+          <p>Sistema para a Força Aérea Brasileira registrar e pesquisar panes e manutenções, no lugar das planilhas.</p>
+          <div class="tags"><span>FastAPI</span><span>PostgreSQL</span><span>MFA</span><span>Docker</span></div>
+        </article>
         <article class="proj" data-c="ia">
           <div class="cv cv-nexus" aria-hidden="true"><span class="cap">no seu PC</span><div class="mon"><div class="msg">organiza meus downloads?</div><div class="dlg"><b>Mover 12 arquivos?</b><span><i>Negar</i><i class="ok">Aprovar</i></span></div><div class="done">✓ Feito, com sua aprovação</div></div><span class="cur"></span></div>
           <div class="proj-top"><span class="proj-kind">IA local</span><span class="st g">no ar</span></div>
@@ -849,13 +858,6 @@ html.lenis,.lenis.lenis-smooth{scroll-behavior:auto!important}
           <h3>Grey Study</h3>
           <p>Cronômetro, revisão espaçada e estatísticas por matéria para concursos.</p>
           <div class="tags"><span>Supabase</span><span>FSRS</span><span>PWA</span></div>
-        </article>
-        <article class="proj" data-c="sis">
-          <div class="cv cv-search" aria-hidden="true"><div class="sw"><div class="sb"><span>vazamento</span></div><div class="rs"><span><mark>Vazamento</mark> hidráulico</span><em>12/03</em></div><div class="rs"><span><mark>Vazamento</mark> de óleo</span><em>08/02</em></div><div class="rs"><span>Troca após <mark>vazamento</mark></span><em>21/01</em></div><div class="cnt">23 registros em 0,2 s</div></div></div>
-          <div class="proj-top"><span class="proj-kind">Sistema interno</span><span class="st g">em produção</span></div>
-          <h3>Histórico técnico</h3>
-          <p>Ocorrências de manutenção registradas e pesquisáveis, no lugar das planilhas.</p>
-          <div class="tags"><span>FastAPI</span><span>PostgreSQL</span><span>Docker</span></div>
         </article>
         <article class="proj" data-c="sis">
           <div class="cv cv-home" aria-hidden="true"><span class="bell">🔔</span><div class="lst"><div class="it"><span class="bx" style="--d:0s">✓</span><span>🧺 Lavar roupa</span><small>hoje</small></div><div class="it"><span class="bx" style="--d:.8s">✓</span><span>🗑️ Tirar o lixo</span><small>20h</small></div><div class="it due"><span class="bx" style="--d:1.6s">✓</span><span>💡 Conta de luz</span><small>vence amanhã</small></div></div></div>
@@ -1066,7 +1068,7 @@ if (FINE) $$(".btn-lime").forEach(b => b.addEventListener("pointermove", e => { 
     {t:"Delivery", a:["“quero 1 açaí 500”","“sem granola!!”","“quanto deu?”","“mudei de ideia”","“manda o pix”"], h:"Pedido #318 confirmado", r:[["Açaí 500 ml","R$ 22"],["Adicionais","ninho, morango"],["Lucro do mês","no painel"]], p:"Cardápio online que manda o pedido pronto, e um painel com vendas, estoque e lucro."},
     {t:"Imobiliária", a:["cadastrar no portal 1","subir fotos de novo","agora o portal 2…","preço desatualizado","esqueci o portal 3"], h:"feed.xml atualizado", r:[["Imóveis no feed","todos"],["Portais","leem sozinhos"],["Cadastro manual","nenhum"]], p:"Um feed XML gerado automaticamente, no padrão que os portais leem."},
     {t:"Atendimento", a:["“qual o preço?”","“qual o preço?”","“entregam?”","“tem convite?”","“qual o preço?”"], h:"IA respondeu em 3 s", r:[["Base","catálogo + regras"],["Dúvida nova","vira pendência"],["Aprende","só o aprovado"]], p:"IA que responde com base na loja e só aprende o que o dono aprova."},
-    {t:"Histórico técnico", a:["planilha_v3.xlsx","planilha_v4_FINAL.xlsx","aba perdida","Ctrl+F em 9 abas","quem editou isso?"], h:"Busca: 23 registros", r:[["Tempo","0,2 s"],["Histórico","cada alteração"],["Acesso","login com MFA"]], p:"Sistema web com busca, histórico de cada registro e importação do Excel antigo."},
+    {t:"Gerenciador de panes · FAB", a:["panes_v3.xlsx","panes_v4_FINAL.xlsx","aba perdida","Ctrl+F em 9 abas","quem editou isso?"], h:"Busca “pane”: 23 registros", r:[["Tempo","0,2 s"],["Histórico","cada alteração"],["Acesso","login com MFA"]], p:"Para a FAB: sistema web com busca, histórico de cada registro e importação do Excel antigo."},
     {t:"Vídeos", a:["ideia no bloco de notas","final(2).mp4","quem aprovou?","roteiro sumiu","postou ou não?"], h:"Esteira: 6 etapas", r:[["Roteiro","feito pela IA"],["Revisão","aprovar/reprovar"],["Motivos","viram regra"]], p:"Esteira com etapas claras, IAs no trabalho pesado e aprendizado a cada aprovação."},
     {t:"Estudos", a:["o que revisar hoje?","acertei quanto?","caderno perdido","estudei ontem?","prova em ?? dias"], h:"Hoje: 2h10 · 82% de acerto", r:[["Revisões","12 pendentes"],["Sequência","9 dias"],["Prova","em 47 dias"]], p:"App com revisão espaçada, metas e estatísticas por matéria."},
     {t:"IA privada", a:["assinatura mensal","dados indo pra nuvem","limite de uso","sem internet, parado"], h:"Assistente local ativo", r:[["Modelo","gratuito, no PC"],["Seus dados","não saem"],["Ações de risco","com aprovação"]], p:"Assistente rodando no próprio computador, com modelos gratuitos."}
